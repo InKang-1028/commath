@@ -1,0 +1,6 @@
+_course/
+__pycache__/
+*.pyc
+bayes_skeleton_original.py
+*.pptx
+PLAN.md
