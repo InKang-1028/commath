@@ -1,0 +1,6 @@
+set,features,cv_acc,cv_prec,cv_rec,cv_f1,test_acc,test_prec,test_rec,test_f1
+A_temperature,avg_temp max_temp min_temp,0.914,0.564,0.950,0.708,0.918,0.613,0.979,0.754
+B_temp_power,avg_temp max_temp min_temp power,0.925,0.603,0.920,0.729,0.923,0.630,0.979,0.767
+C_all_raw,avg_temp max_temp min_temp avg_hum max_hum min_hum power,0.921,0.586,0.955,0.726,0.937,0.700,0.894,0.785
+D_derived,max_temp power season temp_range,0.928,0.616,0.925,0.739,0.945,0.755,0.851,0.800
+E_discomfort,discomfort,0.969,0.859,0.855,0.857,0.978,0.915,0.915,0.915

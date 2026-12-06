@@ -1,0 +1,51 @@
+=== 1. Feature sets (threshold 0) ===
+A_temperature    CV  acc 0.914  prec 0.564  rec 0.950  f1 0.708
+                 TEST acc 0.918  prec 0.613  rec 0.979  f1 0.754
+B_temp_power     CV  acc 0.925  prec 0.603  rec 0.920  f1 0.729
+                 TEST acc 0.923  prec 0.630  rec 0.979  f1 0.767
+C_all_raw        CV  acc 0.921  prec 0.586  rec 0.955  f1 0.726
+                 TEST acc 0.937  prec 0.700  rec 0.894  f1 0.785
+D_derived        CV  acc 0.928  prec 0.616  rec 0.925  f1 0.739
+                 TEST acc 0.945  prec 0.755  rec 0.851  f1 0.800
+E_discomfort     CV  acc 0.969  prec 0.859  rec 0.855  f1 0.857
+                 TEST acc 0.978  prec 0.915  rec 0.915  f1 0.915
+
+=== 2. Exhaustive feature-subset search (5x5-fold CV F1) ===
+searched 1023 subsets
+  temp_range,discomfort                         acc 0.975  prec 0.889  rec 0.880  f1 0.884
+  max_hum,temp_range,discomfort                 acc 0.969  prec 0.833  rec 0.900  f1 0.865
+  discomfort                                    acc 0.969  prec 0.859  rec 0.855  f1 0.857
+  avg_hum,temp_range,discomfort                 acc 0.964  prec 0.802  rec 0.890  f1 0.844
+  max_temp,min_hum,power,temp_range,discomfort  acc 0.959  prec 0.739  rec 0.975  f1 0.841
+  min_hum,temp_range,discomfort                 acc 0.961  prec 0.777  rec 0.905  f1 0.836
+  max_temp,power,temp_range,discomfort          acc 0.959  prec 0.746  rec 0.950  f1 0.835
+  avg_hum,discomfort                            acc 0.963  prec 0.825  rec 0.845  f1 0.834
+  min_hum,discomfort                            acc 0.961  prec 0.785  rec 0.890  f1 0.834
+  max_temp,avg_hum,power,temp_range,discomfort  acc 0.957  prec 0.728  rec 0.975  f1 0.834
+
+--- greedy forward selection ---
+  + discomfort   -> CV F1 0.857
+  + temp_range   -> CV F1 0.884
+
+=== 3. Threshold sweep (features = ['temp_range', 'discomfort']) ===
+best threshold by CV F1: 0.0
+
+=== 4. Variance smoothing sweep ===
+best var_smoothing by CV F1: 1e-02
+  eps    1e-09  acc 0.975  prec 0.889  rec 0.880  f1 0.884
+  eps    1e-08  acc 0.975  prec 0.889  rec 0.880  f1 0.884
+  eps    1e-07  acc 0.975  prec 0.889  rec 0.880  f1 0.884
+  eps    1e-06  acc 0.975  prec 0.889  rec 0.880  f1 0.884
+  eps    1e-05  acc 0.975  prec 0.889  rec 0.880  f1 0.884
+  eps    1e-04  acc 0.975  prec 0.889  rec 0.880  f1 0.884
+  eps    1e-03  acc 0.975  prec 0.890  rec 0.885  f1 0.887
+  eps    1e-02  acc 0.975  prec 0.860  rec 0.920  f1 0.889
+  eps    1e-01  acc 0.958  prec 0.877  rec 0.715  f1 0.788
+  eps    1e+00  acc 0.890  prec 0.000  rec 0.000  f1 0.000
+
+=== 5. Final model ===
+features  : ['temp_range', 'discomfort']
+threshold : 0.0
+var_smoothing : 1e-02
+CV   acc 0.975  prec 0.860  rec 0.920  f1 0.889
+TEST acc 0.967  prec 0.907  rec 0.830  f1 0.867
