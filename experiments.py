@@ -140,7 +140,46 @@ def main():
     folds = [stratified_folds(trY, seed=SEED + r) for r in range(REPEATS)]
 
     # ---------------- 1. hand-picked feature sets ------------------------
-    print("=== 1. Feature sets (threshold 0) ===")
+    # ---------------- 0. every feature on its own ------------------------
+    print("=== 0. Single features (threshold 0) ===")
+    single = []
+    for f in bayes.FEATURES:
+        p = bayes.training(trX, trY, features=[f], var_smoothing=BASE_EPS)
+        cv = cv_eval(trX, trY, folds, [f])
+        pred = [bayes.predict(x, p) for x in teX]
+        te = metrics(pred, teY)
+        tp = sum(1 for a, b in zip(pred, teY) if a == 1 and b == 1)
+        fp = sum(1 for a, b in zip(pred, teY) if a == 1 and b == 0)
+        kind = "derived" if f in ("temp_range", "discomfort", "season") else "raw"
+        print("{:12s} CV  {}\n{:12s} TEST {}  (TP {}, FP {})".format(f, fmt(cv), "", fmt(te), tp, fp))
+        single.append([f, kind,
+                       "%.2f" % p["means"][0][0], "%.2f" % p["means"][1][0],
+                       "%.2f" % p["variances"][0][0] ** 0.5, "%.2f" % p["variances"][1][0] ** 0.5]
+                      + ["%.3f" % cv[k] for k in ("accuracy", "precision", "recall", "f1")]
+                      + ["%.3f" % te[k] for k in ("accuracy", "precision", "recall", "f1")]
+                      + [tp, fp])
+    write_csv("single_features.csv",
+              ["feature", "kind", "mean_0", "mean_1", "std_0", "std_1",
+               "cv_acc", "cv_prec", "cv_rec", "cv_f1",
+               "test_acc", "test_prec", "test_rec", "test_f1", "test_tp", "test_fp"], single)
+
+    plt.figure(figsize=(8, 4.2))
+    w = 0.38
+    xs = range(len(single))
+    plt.bar([x - w / 2 for x in xs], [float(r[9]) for r in single], w, label="CV F1 (train)")
+    plt.bar([x + w / 2 for x in xs], [float(r[13]) for r in single], w, label="Test F1")
+    plt.xticks(list(xs), [r[0] + ("*" if r[1] == "derived" else "") for r in single],
+               fontsize=8, rotation=30)
+    plt.ylim(0, 1)
+    plt.ylabel("F1")
+    plt.title("Each feature on its own (threshold = 0, * = derived)")
+    plt.legend(fontsize=8)
+    plt.grid(axis="y", alpha=0.3)
+    plt.tight_layout()
+    plt.savefig(os.path.join(FIG_DIR, "single_features.png"), dpi=150)
+    plt.close()
+
+    print("\n=== 1. Feature sets (threshold 0) ===")
     rows = []
     for name, feats in bayes.FEATURE_SETS.items():
         cv = cv_eval(trX, trY, folds, feats)

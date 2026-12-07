@@ -1,3 +1,25 @@
+=== 0. Single features (threshold 0) ===
+avg_temp     CV  acc 0.947  prec 0.756  rec 0.760  f1 0.758
+             TEST acc 0.942  prec 0.795  rec 0.745  f1 0.769  (TP 35, FP 9)
+max_temp     CV  acc 0.945  prec 0.781  rec 0.695  f1 0.735
+             TEST acc 0.942  prec 0.906  rec 0.617  f1 0.734  (TP 29, FP 3)
+min_temp     CV  acc 0.930  prec 0.659  rec 0.755  f1 0.704
+             TEST acc 0.915  prec 0.629  rec 0.830  f1 0.716  (TP 39, FP 23)
+avg_hum      CV  acc 0.890  prec 0.000  rec 0.000  f1 0.000
+             TEST acc 0.871  prec 0.000  rec 0.000  f1 0.000  (TP 0, FP 0)
+max_hum      CV  acc 0.890  prec 0.000  rec 0.000  f1 0.000
+             TEST acc 0.871  prec 0.000  rec 0.000  f1 0.000  (TP 0, FP 0)
+min_hum      CV  acc 0.890  prec 0.000  rec 0.000  f1 0.000
+             TEST acc 0.871  prec 0.000  rec 0.000  f1 0.000  (TP 0, FP 0)
+power        CV  acc 0.899  prec 0.557  rec 0.365  f1 0.441
+             TEST acc 0.868  prec 0.444  rec 0.085  f1 0.143  (TP 4, FP 5)
+temp_range   CV  acc 0.890  prec 0.000  rec 0.000  f1 0.000
+             TEST acc 0.871  prec 0.000  rec 0.000  f1 0.000  (TP 0, FP 0)
+discomfort   CV  acc 0.969  prec 0.859  rec 0.855  f1 0.857
+             TEST acc 0.978  prec 0.915  rec 0.915  f1 0.915  (TP 43, FP 4)
+season       CV  acc 0.890  prec 0.500  rec 0.925  f1 0.649
+             TEST acc 0.888  prec 0.541  rec 0.851  f1 0.661  (TP 40, FP 34)
+
 === 1. Feature sets (threshold 0) ===
 A_temperature    CV  acc 0.914  prec 0.564  rec 0.950  f1 0.708
                  TEST acc 0.918  prec 0.613  rec 0.979  f1 0.754
