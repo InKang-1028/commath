@@ -164,6 +164,8 @@ def report(predictions, answers):
             else:
                 fn += 1
     recall = round(tp / (tp + fn), 2) * 100 if tp + fn > 0 else 0.0
+    f1 = round((2 * tp / (2 * tp + fp + fn)) * 100, 1) if (2 * tp + fp + fn) > 0 else 0.0
+    logging.info("f1: {:.1f}%".format(f1))
 
     logging.info("accuracy: {}%".format(accuracy))
     logging.info("precision: {}%".format(precision))
