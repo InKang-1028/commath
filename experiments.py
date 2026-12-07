@@ -163,16 +163,18 @@ def main():
                "cv_acc", "cv_prec", "cv_rec", "cv_f1",
                "test_acc", "test_prec", "test_rec", "test_f1", "test_tp", "test_fp"], single)
 
+    # features with F1 = 0 in both CV and test have no bar, so leave them out of the figure
+    shown = [r for r in single if float(r[9]) > 0 or float(r[13]) > 0]
     plt.figure(figsize=(8, 4.2))
     w = 0.38
-    xs = range(len(single))
-    plt.bar([x - w / 2 for x in xs], [float(r[9]) for r in single], w, label="CV F1 (train)")
-    plt.bar([x + w / 2 for x in xs], [float(r[13]) for r in single], w, label="Test F1")
-    plt.xticks(list(xs), [r[0] + ("*" if r[1] == "derived" else "") for r in single],
+    xs = range(len(shown))
+    plt.bar([x - w / 2 for x in xs], [float(r[9]) for r in shown], w, label="CV F1 (train)")
+    plt.bar([x + w / 2 for x in xs], [float(r[13]) for r in shown], w, label="Test F1")
+    plt.xticks(list(xs), [r[0] + ("*" if r[1] == "derived" else "") for r in shown],
                fontsize=8, rotation=30)
     plt.ylim(0, 1)
     plt.ylabel("F1")
-    plt.title("Each feature on its own (threshold = 0, * = derived)")
+    plt.title("Each feature on its own (* = derived, features with F1 = 0 omitted)")
     plt.legend(fontsize=8)
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
