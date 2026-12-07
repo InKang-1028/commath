@@ -1,6 +1,6 @@
 # Project 2-1: Naïve Bayes Outlier Detection
 
-EL2001 Mathematical Foundation of Computer Science — Team `<팀 이름>` (`<팀원 A>`, `<팀원 B>`)
+EL2001 Mathematical Foundation of Computer Science — 팀원: 정인강, 강기범
 
 에너지 데이터(일별 기온·습도·전력)에서 이상치(label = 1)를 찾는 **가우시안 나이브 베이즈 분류기**를 외부 ML 라이브러리 없이 직접 구현했다.
 
@@ -196,6 +196,6 @@ t = 0이면 MAP(사후확률이 큰 쪽) 판정이다. t를 바꾸면 사전확�
 
 | 팀원 | 담당 |
 |---|---|
-| `정인강` | 모델 구현(`training`, `predict`), 확률 계산 설명(1절), 하이퍼파라미터 튜닝 |
-| `강기범` | 데이터 분석, 특징 세트 설계(2절), 자동 특징 선택(4절) |
+| 정인강 | 모델 구현(`training`, `predict`), 확률 계산 설명(1절), 하이퍼파라미터 튜닝 |
+| 강기범 | 데이터 분석, 특징 세트 설계(2절), 자동 특징 선택(4절) |
 | 공동 | 실험 그래프, README 작성 |
